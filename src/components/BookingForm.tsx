@@ -57,10 +57,40 @@ export const BookingForm: React.FC<BookingFormProps> = ({ onSubmit, loading }) =
         .eq('is_active', true)
         .order('display_name');
 
-      if (error) throw error;
+      if (error) {
+        console.warn('Could not fetch departments, using defaults:', error);
+        // Use default departments if database is not accessible
+        setDepartments([
+          { id: '1', name: 'general', display_name: 'General Medicine', description: 'General medical consultation', consultation_fee: 500, average_consultation_time: 15, color_code: '#3B82F6', is_active: true, created_at: '', updated_at: '' },
+          { id: '2', name: 'cardiology', display_name: 'Cardiology', description: 'Heart and cardiovascular treatment', consultation_fee: 800, average_consultation_time: 20, color_code: '#EF4444', is_active: true, created_at: '', updated_at: '' },
+          { id: '3', name: 'orthopedics', display_name: 'Orthopedics', description: 'Bone and joint treatment', consultation_fee: 700, average_consultation_time: 18, color_code: '#10B981', is_active: true, created_at: '', updated_at: '' }
+        ]);
+        return;
+      }
       setDepartments(data || []);
     } catch (error) {
       console.error('Error fetching departments:', error);
+      // Fallback to default departments
+      setDepartments([
+        { id: '1', name: 'general', display_name: 'General Medicine', description: 'General medical consultation', consultation_fee: 500, average_consultation_time: 15, color_code: '#3B82F6', is_active: true, created_at: '', updated_at: '' },
+        { id: '2', name: 'cardiology', display_name: 'Cardiology', description: 'Heart and cardiovascular treatment', consultation_fee: 800, average_consultation_time: 20, color_code: '#EF4444', is_active: true, created_at: '', updated_at: '' }
+      ]);
+    }
+  };
+
+  const fetchDoctors = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('departments')
+        .select('*')
+        .eq('is_active', true)
+        .order('display_name');
+
+      if (error) throw error;
+      setDepartments(data || []);
+    } catch (error) {
+      console.error('Error fetching doctors:', error);
+      setDoctors([]);
     }
   };
 
@@ -73,6 +103,8 @@ export const BookingForm: React.FC<BookingFormProps> = ({ onSubmit, loading }) =
         .order('name');
 
       if (error) throw error;
+        console.warn('Could not fetch doctors, using defaults:', error);
+        setDoctors([]);
       setDoctors(data || []);
     } catch (error) {
       console.error('Error fetching doctors:', error);

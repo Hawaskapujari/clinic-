@@ -20,8 +20,11 @@ export const formatRelativeTime = (date: string | Date): string => {
 };
 
 export const isToday = (date: string | Date): boolean => {
+  if (!date) return false;
+  
   try {
     const d = typeof date === 'string' ? parseISO(date) : date;
+    if (!d || isNaN(d.getTime())) return false;
     return format(d, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd');
   } catch (error) {
     return false;

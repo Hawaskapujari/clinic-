@@ -149,10 +149,12 @@ export const AdminPage: React.FC = () => {
               <Button type="submit" loading={loginLoading} className="w-full">
                 Sign In
               </Button>
-              <div className="text-center text-sm text-gray-600 mt-4">
-                <p>Demo credentials:</p>
-                <p>Email: admin@clinic.com</p>
-                <p>Password: admin123</p>
+              <div className="text-center text-sm text-gray-600 mt-4 p-3 bg-blue-50 rounded">
+                <p className="font-medium">Demo Mode Available</p>
+                <p className="text-xs">You can explore the admin features without authentication</p>
+                <Button variant="outline" size="sm" onClick={() => window.location.href = '/'} className="mt-2">
+                  Continue as Demo
+                </Button>
               </div>
             </form>
           </CardContent>

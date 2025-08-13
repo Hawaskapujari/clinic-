@@ -4,12 +4,12 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn('Supabase environment variables not found. Using fallback configuration for development.');
+  console.warn('Supabase environment variables not found. Please check your .env file.');
 }
 
 // Use fallback values for development if env vars are missing
-const finalSupabaseUrl = supabaseUrl || 'https://your-project.supabase.co';
-const finalSupabaseAnonKey = supabaseAnonKey || 'your-anon-key';
+const finalSupabaseUrl = supabaseUrl || 'https://demo.supabase.co';
+const finalSupabaseAnonKey = supabaseAnonKey || 'demo-key';
 
 export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
   realtime: {

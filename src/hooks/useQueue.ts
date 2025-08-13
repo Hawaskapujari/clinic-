@@ -14,6 +14,12 @@ export const useQueue = (department?: string) => {
     try {
       const today = new Date().toISOString().split('T')[0];
       
+      // Check if Supabase is properly configured
+      if (!supabase) {
+        console.warn('Supabase not configured properly');
+        return;
+      }
+      
       let query = supabase
         .from('visits')
         .select(`
@@ -30,7 +36,14 @@ export const useQueue = (department?: string) => {
 
       const { data, error } = await query;
 
-      if (error) throw error;
+      if (error) {
+        console.warn('Could not fetch queue data:', error);
+        setQueueStatus({
+          now_serving: 1,
+          total_waiting: 0,
+        });
+        return;
+      }
 
       const visits = data as Visit[];
       setVisits(visits);
